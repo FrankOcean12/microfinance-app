@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard | MicroFinance</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--gray-50);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: var(--gray-900);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            padding: .875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .role-pill {
+            background: rgba(239, 68, 68, .15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, .25);
+            border-radius: var(--radius-full);
+            padding: .25rem .75rem;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-500), var(--accent-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: .875rem;
+        }
+
+        .content {
+            padding: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .page-header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--gray-900);
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+            font-size: .875rem;
+            margin-top: .25rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-icon.blue {
+            background: rgba(59, 130, 246, .1);
+        }
+
+        .stat-icon.green {
+            background: rgba(34, 197, 94, .1);
+        }
+
+        .stat-icon.purple {
+            background: rgba(139, 92, 246, .1);
+        }
+
+        .stat-icon.orange {
+            background: rgba(249, 115, 22, .1);
+        }
+
+        .table-card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .table-toolbar {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid var(--gray-100);
+            flex-wrap: wrap;
+        }
+
+        .table-toolbar h3 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            color: var(--gray-800);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 2.4rem;
+            width: 220px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: .75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            pointer-events: none;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: .5rem;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-tab {
+            background: none;
+            border: none;
+            padding: .75rem 1.25rem;
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all var(--trans);
+        }
+
+        .admin-tab.active {
+            color: var(--brand-600);
+            border-bottom-color: var(--brand-600);
+        }
+
+        .tenants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .tenant-card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            transition: all var(--trans);
+        }
+
+        .tenant-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--brand-100);
+        }
+
+        .tenant-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--brand-400), var(--accent-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .tenant-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+            margin: 1rem 0;
+        }
+
+        .tenant-stat {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: .6rem .75rem;
+        }
+
+        .tenant-stat .val {
+            font-weight: 700;
+            color: var(--gray-900);
+            font-size: .95rem;
+        }
+
+        .tenant-stat .lbl {
+            font-size: .7rem;
+            color: var(--gray-400);
+            margin-top: .1rem;
+        }
+
+        .form-section-title {
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--gray-400);
+            margin-bottom: .75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-brand"><span>💸</span> MicroFinance <span class="role-pill">Super Admin</span></div>
+        <div class="topbar-right">
+            <span style="color:var(--gray-400);font-size:.85rem;" id="sessionName"></span>
+            <button class="btn btn-sm btn-ghost" id="logoutBtn"
+                style="color:#94a3b8;border-color:rgba(255,255,255,.1);">Log Out</button>
+            <div class="user-avatar" id="adminAvatar">SA</div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="page-header">
+            <div>
+                <h1>Super Admin Dashboard</h1>
+                <p>Monitor and manage all tenant organizations on the platform.</p>
+            </div>
+            <div style="display:flex;gap:.75rem;">
+                <button class="btn btn-outline btn-sm" id="refreshBtn">🔄 Refresh</button>
+                <button class="btn btn-primary" id="openCreateTenantBtn">＋ Add Tenant</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">🏢</div>
+                <div class="stat-value mt-3" id="statTenants">—</div>
+                <div class="stat-label">Total Tenants</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-value mt-3" id="statActive">—</div>
+                <div class="stat-label">Active Tenants</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">👤</div>
+                <div class="stat-value mt-3" id="statClients">—</div>
+                <div class="stat-label">Total Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">👥</div>
+                <div class="stat-value mt-3" id="statUsers">—</div>
+                <div class="stat-label">System Users</div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="cards">Card View</button>
+            <button class="admin-tab" data-tab="table">Table View</button>
+            <button class="admin-tab" data-tab="clients">All Clients</button>
+        </div>
+
+        <div id="tab-cards">
+            <div class="tenants-grid" id="tenantCardsGrid"></div>
+        </div>
+
+        <div id="tab-table" class="hidden">
+            <div class="table-card">
+                <div class="table-toolbar">
+                    <h3>Tenant Registry</h3>
+                    <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input class="form-control" type="text" id="searchTenant" placeholder="Search tenants…">
+                        </div>
+                        <select class="form-control" id="filterStatus" style="width:140px;">
+                            <option value="">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Type</th>
+                                <th>Email</th>
+                                <th>Plan</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tenantTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-clients" class="hidden">
+            <div class="table-card">
+                <div class="table-toolbar">
+                    <h3>All Client Accounts</h3>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Tenant Modal -->
+    <div class="overlay" id="createTenantModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3 style="font-family:var(--font-heading);font-size:1.2rem;">Register New Tenant</h3>
+                    <p style="font-size:.8rem;color:var(--gray-400);margin-top:.2rem;">Creates login credentials
+                        automatically.</p>
+                </div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createTenantForm" novalidate>
+                    <div class="form-section-title">Company Info</div>
+                    <div class="form-row" style="margin-bottom:1rem;">
+                        <div class="form-group"><label class="form-label" for="ct_company">Company Name *</label><input
+                                class="form-control" id="ct_company" required placeholder="Acme Finance Ltd"></div>
+                        <div class="form-group"><label class="form-label" for="ct_biztype">Business Type</label><select
+                                class="form-control" id="ct_biztype">
+                                <option>Lending</option>
+                                <option>Savings</option>
+                                <option>Cooperative</option>
+                                <option>Rural Bank</option>
+                                <option>Other</option>
+                            </select></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;"><label class="form-label"
+                            for="ct_address">Address</label><input class="form-control" id="ct_address"
+                            placeholder="City, Province"></div>
+                    <hr style="border:none;border-top:1px solid var(--gray-200);margin:1rem 0;">
+                    <div class="form-section-title">Login Credentials</div>
+                    <div class="form-row" style="margin-bottom:1rem;">
+                        <div class="form-group"><label class="form-label" for="ct_name">Full Name *</label><input
+                                class="form-control" id="ct_name" required placeholder="Jane Smith"></div>
+                        <div class="form-group"><label class="form-label" for="ct_username">Username *</label><input
+                                class="form-control" id="ct_username" required placeholder="acme_admin"></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;"><label class="form-label" for="ct_email">Email
+                            *</label><input class="form-control" type="email" id="ct_email" required
+                            placeholder="admin@acme.com"></div>
+                    <div class="form-row" style="margin-bottom:.5rem;">
+                        <div class="form-group"><label class="form-label" for="ct_password">Password *</label>
+                            <div class="input-wrapper"><input class="form-control" type="password" id="ct_password"
+                                    required placeholder="Min. 8 chars"><button type="button" class="input-toggle"
+                                    id="toggleCtPwd">👁️</button></div>
+                        </div>
+                        <div class="form-group"><label class="form-label" for="ct_phone">Phone</label><input
+                                class="form-control" id="ct_phone" type="tel" placeholder="+63 912 345 6789"></div>
+                    </div>
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="ctStrengthFill" style="width:0%"></div>
+                    </div>
+                    <span style="font-size:.75rem;color:var(--gray-400);" id="ctStrengthLabel"></span>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:1.5rem;"
+                        id="createTenantSubmit">Create Tenant Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Tenant Modal -->
+    <div class="overlay" id="viewTenantModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="font-family:var(--font-heading);" id="vtModalTitle">Tenant Details</h3><button
+                    class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="vtModalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        (async () => { await Auth.seed(); })();
+        const auth = Auth.requireAuth(['superadmin']);
+        if (!auth.ok) location.replace('index.html');
+        const session = auth.session;
+        document.getElementById('sessionName').textContent = session.name;
+        document.getElementById('adminAvatar').textContent = session.name.slice(0, 2).toUpperCase();
+
+        function loadData() { return { tenants: Auth.getTenants(), clients: Auth.getClients(), users: Auth.getUsers() }; }
+
+        function renderStats() {
+            const { tenants, clients, users } = loadData();
+            const active = tenants.filter(t => t.status === 'active');
+            document.getElementById('statTenants').textContent = tenants.length;
+            document.getElementById('statActive').textContent = active.length;
+            document.getElementById('statClients').textContent = clients.length;
+            document.getElementById('statUsers').textContent = users.length;
+        }
+
+        function renderCards() {
+            const { tenants, clients } = loadData();
+            const grid = document.getElementById('tenantCardsGrid');
+            if (!tenants.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray-400);">🏢<br><br><b>No tenants yet.</b><br>Click "Add Tenant" to get started.</div>`; return; }
+            grid.innerHTML = tenants.map(t => {
+                const tc = clients.filter(c => c.tenantId === t.id).length;
+                const sc = t.status === 'active' ? 'badge-success' : 'badge-danger';
+                const initial = (t.companyName || '?')[0].toUpperCase();
+                return `<div class="tenant-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div class="tenant-avatar">${initial}</div>
+            <span class="badge ${sc}">${t.status}</span>
+          </div>
+          <div style="font-weight:700;color:var(--gray-900);margin-top:.75rem;">${t.companyName}</div>
+          <div style="font-size:.8rem;color:var(--gray-500);margin-top:.2rem;">${t.businessType || ''} · ${t.email}</div>
+          <div class="tenant-stats">
+            <div class="tenant-stat"><div class="val">${tc}</div><div class="lbl">Clients</div></div>
+            <div class="tenant-stat"><div class="val">${t.plan}</div><div class="lbl">Plan</div></div>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="viewTenant('${t.id}')">Details</button>
+            ${t.status === 'active'
+                        ? `<button class="btn btn-danger btn-sm" onclick="toggleStatus('${t.id}','suspend')">Suspend</button>`
+                        : `<button class="btn btn-success btn-sm" onclick="toggleStatus('${t.id}','activate')">Activate</button>`}
+            <button class="btn btn-sm" style="background:var(--brand-50);color:var(--brand-600);border:1px solid var(--brand-100);" onclick="goToTenantPage('${t.id}')">Portal ↗</button>
+          </div>
+        </div>`;
+            }).join('');
+        }
+
+        function renderTable() {
+            const { tenants } = loadData();
+            const q = (document.getElementById('searchTenant').value || '').toLowerCase();
+            const st = document.getElementById('filterStatus').value;
+            const filtered = tenants.filter(t => (!q || t.companyName.toLowerCase().includes(q) || t.email.toLowerCase().includes(q)) && (!st || t.status === st));
+            const tb = document.getElementById('tenantTableBody');
+            if (!filtered.length) { tb.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--gray-400);padding:2rem;">No results found.</td></tr>`; return; }
+            tb.innerHTML = filtered.map(t => `<tr>
+        <td><b style="color:var(--gray-900)">${t.companyName}</b></td><td>${t.businessType || '—'}</td><td>${t.email}</td>
+        <td><span class="badge badge-info">${t.plan}</span></td>
+        <td><span class="badge ${t.status === 'active' ? 'badge-success' : 'badge-danger'}">${t.status}</span></td>
+        <td>${UI.formatDate(t.createdAt)}</td>
+        <td style="display:flex;gap:.4rem;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" onclick="viewTenant('${t.id}')">View</button>
+          ${t.status === 'active'
+                    ? `<button class="btn btn-sm btn-danger" onclick="toggleStatus('${t.id}','suspend')">Suspend</button>`
+                    : `<button class="btn btn-sm btn-success" onclick="toggleStatus('${t.id}','activate')">Activate</button>`}
+        </td>
+      </tr>`).join('');
+        }
+
+        function renderClients() {
+            const { clients } = loadData();
+            const tb = document.getElementById('clientTableBody');
+            if (!clients.length) { tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--gray-400);padding:2rem;">No clients yet.</td></tr>`; return; }
+            tb.innerHTML = clients.map(c => `<tr>
+        <td><b style="color:var(--gray-900)">${c.name}</b></td><td>${c.email}</td><td>${c.phone || '—'}</td>
+        <td><span class="badge ${c.status === 'active' ? 'badge-success' : 'badge-warning'}">${c.status}</span></td>
+        <td>${UI.formatDate(c.createdAt)}</td>
+        <td><button class="btn btn-sm btn-ghost" onclick="removeClient('${c.id}')">Remove</button></td>
+      </tr>`).join('');
+        }
+
+        function renderAll() { renderStats(); renderCards(); renderTable(); renderClients(); }
+
+        // Tabs
+        const tabMap = { cards: 'tab-cards', table: 'tab-table', clients: 'tab-clients' };
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                Object.values(tabMap).forEach(id => document.getElementById(id).classList.add('hidden'));
+                document.getElementById(tabMap[tab.dataset.tab]).classList.remove('hidden');
+            });
+        });
+
+        // Actions
+        function toggleStatus(id, action) {
+            const tenants = Auth.getTenants();
+            const t = tenants.find(x => x.id === id);
+            if (!t) return;
+            t.status = action === 'suspend' ? 'suspended' : 'active';
+            Auth.saveTenants(tenants);
+            UI.notify[action === 'suspend' ? 'warning' : 'success'](`Tenant ${t.companyName} ${action === 'suspend' ? 'suspended' : 'activated'}.`);
+            renderAll();
+        }
+
+        function viewTenant(id) {
+            const { tenants, clients } = loadData();
+            const t = tenants.find(x => x.id === id);
+            const tc = clients.filter(c => c.tenantId === id);
+            document.getElementById('vtModalTitle').textContent = t.companyName;
+            document.getElementById('vtModalBody').innerHTML = `
+        <div style="display:grid;gap:.875rem;">
+          <div class="form-row">
+            <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Company</small><br><b>${t.companyName}</b></div>
+            <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Type</small><br>${t.businessType || '—'}</div>
+          </div>
+          <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Email</small><br>${t.email}</div>
+          <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Address</small><br>${t.address || '—'}</div>
+          <div class="form-row">
+            <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Status</small><br><span class="badge ${t.status === 'active' ? 'badge-success' : 'badge-danger'}">${t.status}</span></div>
+            <div><small style="color:var(--gray-400);font-size:.7rem;text-transform:uppercase;font-weight:700;">Plan</small><br><span class="badge badge-info">${t.plan}</span></div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:1rem;">
+            <b style="font-size:.875rem;">Clients (${tc.length})</b>
+            ${tc.length ? '<div style="margin-top:.625rem;display:flex;flex-direction:column;gap:.4rem;">' + tc.map(c => `<div style="display:flex;justify-content:space-between;font-size:.85rem;"><span>${c.name}</span><span class="badge ${c.status === 'active' ? 'badge-success' : 'badge-warning'}">${c.status}</span></div>`).join('') + '</div>' : '<p style="color:var(--gray-400);font-size:.8rem;margin-top:.4rem;">No clients yet.</p>'}
+          </div>
+          <button class="btn btn-primary btn-block" onclick="goToTenantPage('${t.id}')">Go to Tenant Portal ↗</button>
+        </div>`;
+            UI.openModal('viewTenantModal');
+        }
+
+        function goToTenantPage(id) { window.open(`tenant-dashboard.html?tenantId=${id}`, '_blank'); }
+        function removeClient(id) {
+            if (!confirm('Remove this client?')) return;
+            Auth.saveClients(Auth.getClients().filter(c => c.id !== id));
+            UI.notify.success('Client removed.'); renderAll();
+        }
+
+        document.getElementById('searchTenant').addEventListener('input', renderTable);
+        document.getElementById('filterStatus').addEventListener('change', renderTable);
+        document.getElementById('openCreateTenantBtn').addEventListener('click', () => UI.openModal('createTenantModal'));
+        document.getElementById('refreshBtn').addEventListener('click', () => { renderAll(); UI.notify.info('Refreshed.'); });
+
+        UI.bindPasswordToggle('ct_password', 'toggleCtPwd');
+        UI.bindStrengthMeter('ct_password', 'ctStrengthFill', 'ctStrengthLabel');
+
+        document.getElementById('createTenantForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = document.getElementById('createTenantSubmit');
+            UI.setLoading(btn, true);
+            const res = await Auth.registerUser({
+                username: document.getElementById('ct_username').value.trim(),
+                email: document.getElementById('ct_email').value.trim(),
+                password: document.getElementById('ct_password').value,
+                role: 'tenant', name: document.getElementById('ct_name').value.trim(),
+                phone: document.getElementById('ct_phone').value.trim(),
+                companyName: document.getElementById('ct_company').value.trim(),
+                businessType: document.getElementById('ct_biztype').value,
+                address: document.getElementById('ct_address').value.trim(),
+            });
+            UI.setLoading(btn, false);
+            if (!res.ok) { UI.showErrors(res.errors); return; }
+            UI.notify.success('Tenant registered!');
+            UI.closeModal('createTenantModal');
+            document.getElementById('createTenantForm').reset();
+            renderAll();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => { Auth.clearSession(); location.replace('index.html'); });
+        renderAll();
+    </script>
+</body>
+
+</html>

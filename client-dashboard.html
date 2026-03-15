@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard | MicroFinance</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--gray-50);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--gray-200);
+            padding: .875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: var(--accent-600);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .role-pill {
+            background: rgba(139, 92, 246, .1);
+            color: var(--accent-600);
+            border: 1px solid rgba(139, 92, 246, .2);
+            border-radius: var(--radius-full);
+            padding: .25rem .75rem;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .content {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-500), var(--brand-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: .875rem;
+        }
+
+        .status-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, .08), rgba(139, 92, 246, .08));
+            border: 1px solid rgba(139, 92, 246, .15);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .banner-icon {
+            font-size: 2.5rem;
+        }
+
+        .banner-text h2 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--gray-900);
+        }
+
+        .banner-text p {
+            color: var(--gray-500);
+            font-size: .875rem;
+            margin-top: .25rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .info-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: .5rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: .875rem;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--gray-500);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        @media (max-width:640px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-brand"><span>💸</span> MicroFinance <span class="role-pill">Client</span></div>
+        <div class="topbar-right">
+            <span style="color:var(--gray-500);font-size:.85rem;" id="clientDisplayName"></span>
+            <button class="btn btn-sm btn-ghost" id="logoutBtn">Log Out</button>
+            <div class="user-avatar" id="clientAvatar">C</div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="status-banner">
+            <div class="banner-icon">👋</div>
+            <div class="banner-text">
+                <h2 id="bannerTitle">Welcome!</h2>
+                <p id="bannerSub">Your account is under review. A credit officer will contact you shortly.</p>
+            </div>
+            <span class="badge badge-warning" id="accountStatus"
+                style="margin-left:auto;font-size:.75rem;padding:.35rem .75rem;">Pending</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">💰</div>
+                <div class="stat-value mt-3">₱0.00</div>
+                <div class="stat-label">Total Loans</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">📅</div>
+                <div class="stat-value mt-3">—</div>
+                <div class="stat-label">Next Payment</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">⭐</div>
+                <div class="stat-value mt-3" id="creditScore">—</div>
+                <div class="stat-label">Credit Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📋</div>
+                <div class="stat-value mt-3">0</div>
+                <div class="stat-label">Active Loans</div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Account Details</h3>
+                <div class="info-row"><span class="info-label">Full Name</span><span class="info-value"
+                        id="iName">—</span></div>
+                <div class="info-row"><span class="info-label">Email</span><span class="info-value" id="iEmail">—</span>
+                </div>
+                <div class="info-row"><span class="info-label">Phone</span><span class="info-value" id="iPhone">—</span>
+                </div>
+                <div class="info-row"><span class="info-label">Member Since</span><span class="info-value"
+                        id="iJoined">—</span></div>
+                <div class="info-row"><span class="info-label">Status</span><span class="info-value"
+                        id="iStatus">—</span></div>
+            </div>
+            <div class="info-card">
+                <h3>Loan Summary</h3>
+                <div class="info-row"><span class="info-label">Total Applied</span><span class="info-value">0</span>
+                </div>
+                <div class="info-row"><span class="info-label">Approved</span><span class="info-value">0</span></div>
+                <div class="info-row"><span class="info-label">Active Loans</span><span class="info-value">0</span>
+                </div>
+                <div class="info-row"><span class="info-label">Completed</span><span class="info-value">0</span></div>
+                <div class="info-row"><span class="info-label">Outstanding</span><span class="info-value">₱0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="margin-top:1.5rem;background:#fff;border-radius:var(--radius-xl);border:1.5px dashed var(--gray-200);padding:3rem;text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:1rem;">📄</div>
+            <h3 style="font-family:var(--font-heading);color:var(--gray-700);margin-bottom:.5rem;">No loan applications
+                yet</h3>
+            <p style="color:var(--gray-400);font-size:.875rem;">Once your account is approved, you can apply for a loan
+                here.</p>
+            <button class="btn btn-primary btn-lg" style="margin-top:1.5rem;"
+                onclick="UI.notify.info('Your account is pending approval. Please wait for a credit officer to contact you.')">Apply
+                for Loan</button>
+        </div>
+    </main>
+
+    <div class="toast-container"></div>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        (async () => { await Auth.seed(); })();
+        const auth = Auth.requireAuth(['client']);
+        if (!auth.ok) location.replace('index.html');
+        const s = auth.session;
+
+        document.getElementById('clientDisplayName').textContent = s.name;
+
+        const cachedUsers = Auth.getUsers();
+        const myUser = cachedUsers.find(u => u.id === s.userId) || s;
+
+        if (myUser.avatarUrl) {
+            document.getElementById('clientAvatar').innerHTML = `<img src="${myUser.avatarUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+            document.getElementById('clientAvatar').textContent = myUser.name.slice(0, 2).toUpperCase();
+        }
+
+        document.getElementById('bannerTitle').textContent = `Hello, ${myUser.name.split(' ')[0]}!`;
+
+        const clients = Auth.getClients();
+        const me = clients.find(c => c.userId === s.userId);
+        if (me) {
+            document.getElementById('iName').textContent = me.name;
+            document.getElementById('iEmail').textContent = me.email;
+            document.getElementById('iPhone').textContent = me.phone || '—';
+            document.getElementById('iJoined').textContent = UI.formatDate(me.createdAt);
+            document.getElementById('iStatus').textContent = me.status;
+            document.getElementById('creditScore').textContent = me.creditScore || 'N/A';
+            const sc = me.status === 'active' ? 'badge-success' : 'badge-warning';
+            document.getElementById('accountStatus').className = `badge ${sc}`;
+            document.getElementById('accountStatus').textContent = me.status.charAt(0).toUpperCase() + me.status.slice(1);
+
+            if (me.tenantId) {
+                const tenants = Auth.getTenants();
+                const tnt = tenants.find(t => t.id === me.tenantId);
+                if (tnt) {
+                    if (tnt.themeColor) {
+                        const color = tnt.themeColor;
+                        document.documentElement.style.setProperty('--brand-600', color);
+                        document.documentElement.style.setProperty('--brand-500', color);
+                        document.documentElement.style.setProperty('--brand-400', color);
+                        document.documentElement.style.setProperty('--accent-600', color);
+                        document.documentElement.style.setProperty('--accent-500', color);
+                    }
+                    if (tnt.fontFamily) {
+                        document.body.style.fontFamily = `"${tnt.fontFamily}", var(--font-sans)`;
+                        document.querySelectorAll('.font-heading, h1, h2, h3, h4, h5, h6, .topbar-brand, .action-label, .section-title').forEach(el => {
+                            el.style.fontFamily = `"${tnt.fontFamily}", var(--font-heading)`;
+                        });
+                    }
+                    if (tnt.bgUrl) {
+                        document.body.style.backgroundImage = `url('${tnt.bgUrl}')`;
+                        document.body.style.backgroundSize = 'cover';
+                        document.body.style.backgroundAttachment = 'fixed';
+                        document.querySelector('.content').style.background = 'rgba(255,255,255,0.85)';
+                        document.querySelector('.content').style.backdropFilter = 'blur(10px)';
+                        document.querySelector('.content').style.borderRadius = 'var(--radius-xl)';
+                    }
+
+                    if (tnt.companyName || tnt.logoUrl) {
+                        const name = tnt.companyName || 'MicroFinance';
+                        if (tnt.logoUrl) {
+                            document.querySelector('.topbar-brand').innerHTML = `<img src="${tnt.logoUrl}" style="height:28px;border-radius:4px;object-fit:contain;"> ${name} <span class="role-pill">Client</span>`;
+                        } else {
+                            document.querySelector('.topbar-brand').innerHTML = `<span>💸</span> ${name} <span class="role-pill">Client</span>`;
+                        }
+                    }
+                }
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => { Auth.clearSession(); location.replace('index.html'); });
+    </script>
+</body>
+
+</html>

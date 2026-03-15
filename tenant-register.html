@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Registration | MicroFinance</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--brand-700) 0%, var(--accent-600) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .reg-card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            width: min(640px, 100%);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            animation: fadeUp .5s var(--ease);
+        }
+
+        .reg-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .reg-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--brand-600);
+            margin-bottom: 1rem;
+        }
+
+        .reg-header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--gray-900);
+        }
+
+        .reg-header p {
+            color: var(--gray-500);
+            font-size: .875rem;
+            margin-top: .35rem;
+        }
+
+        .section-title {
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--gray-400);
+            margin-bottom: .875rem;
+            margin-top: 1.5rem;
+            padding-bottom: .4rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .step-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            color: var(--gray-400);
+            font-size: .75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--trans);
+        }
+
+        .step.done .step-circle,
+        .step.active .step-circle {
+            background: var(--brand-600);
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--gray-400);
+        }
+
+        .step.done .step-label,
+        .step.active .step-label {
+            color: var(--brand-600);
+        }
+
+        .step-line {
+            width: 3rem;
+            height: 2px;
+            background: var(--gray-200);
+            margin: 0 .25rem;
+        }
+
+        .step.done+.step-line,
+        .step.done~.step-line {
+            background: var(--brand-600);
+        }
+
+        .reg-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: .85rem;
+            color: var(--gray-500);
+        }
+
+        .reg-footer a {
+            color: var(--brand-600);
+            font-weight: 600;
+        }
+
+        .reg-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+            animation: fadeIn .3s var(--ease);
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: .875rem;
+            margin-top: 1.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reg-card">
+        <div class="reg-header">
+            <div class="reg-logo">💸 MicroFinance</div>
+            <h1>Tenant Registration</h1>
+            <p>Register your organization to access the microfinance platform.</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="si-1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Company</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="si-2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Credentials</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="si-3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Confirm</div>
+            </div>
+        </div>
+
+        <form id="tenantRegForm" novalidate>
+            <!-- Step 1: Company Info -->
+            <div class="step-panel active" id="step-1">
+                <div class="section-title">Company Information</div>
+                <div class="form-row" style="margin-bottom:1rem;">
+                    <div class="form-group"><label class="form-label" for="r_company">Company Name *</label><input
+                            class="form-control" id="r_company" required placeholder="Acme Lending Corp"></div>
+                    <div class="form-group"><label class="form-label" for="r_biztype">Business Type *</label><select
+                            class="form-control" id="r_biztype">
+                            <option>Lending</option>
+                            <option>Savings</option>
+                            <option>Cooperative</option>
+                            <option>Rural Bank</option>
+                            <option>Other</option>
+                        </select></div>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;"><label class="form-label" for="r_address">Business
+                        Address *</label><input class="form-control" id="r_address" required
+                        placeholder="123 Main St, City, Province"></div>
+                <div class="form-row" style="margin-bottom:1rem;">
+                    <div class="form-group"><label class="form-label" for="r_phone">Business Phone *</label><input
+                            class="form-control" id="r_phone" type="tel" required placeholder="+63 2 123 4567"></div>
+                    <div class="form-group"><label class="form-label" for="r_email">Business Email *</label><input
+                            class="form-control" id="r_email" type="email" required placeholder="info@acme.com"></div>
+                </div>
+                <div class="nav-btns"><button type="button" class="btn btn-primary btn-block" id="step1Next">Continue
+                        →</button></div>
+            </div>
+
+            <!-- Step 2: Login Credentials -->
+            <div class="step-panel" id="step-2">
+                <div class="section-title">Admin Login Credentials</div>
+                <div class="form-row" style="margin-bottom:1rem;">
+                    <div class="form-group"><label class="form-label" for="r_name">Your Full Name *</label><input
+                            class="form-control" id="r_name" required placeholder="Jane Smith"></div>
+                    <div class="form-group"><label class="form-label" for="r_username">Username *</label><input
+                            class="form-control" id="r_username" required placeholder="jane_acme">
+                        <div class="form-hint">3–32 chars, letters/numbers/underscore</div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label class="form-label" for="r_password">Password *</label>
+                    <div class="input-wrapper"><input class="form-control" type="password" id="r_password" required
+                            placeholder="Min. 8 chars, 1 uppercase, 1 number"><button type="button" class="input-toggle"
+                            id="toggleRPwd">👁️</button></div>
+                    <div class="strength-bar" style="margin-top:.5rem;">
+                        <div class="strength-fill" id="rStrengthFill" style="width:0%"></div>
+                    </div>
+                    <span style="font-size:.75rem;color:var(--gray-400);" id="rStrengthLabel"></span>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label class="form-label" for="r_confirm">Confirm Password *</label>
+                    <div class="input-wrapper"><input class="form-control" type="password" id="r_confirm" required
+                            placeholder="Re-enter password"><button type="button" class="input-toggle"
+                            id="toggleRConfirm">👁️</button></div>
+                </div>
+                <div class="nav-btns">
+                    <button type="button" class="btn btn-ghost btn-block" id="step2Back">← Back</button>
+                    <button type="button" class="btn btn-primary btn-block" id="step2Next">Continue →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Review & Submit -->
+            <div class="step-panel" id="step-3">
+                <div class="section-title">Review & Confirm</div>
+                <div id="reviewBox"
+                    style="background:var(--gray-50);border-radius:var(--radius-lg);padding:1.25rem;display:grid;gap:.75rem;font-size:.875rem;margin-bottom:1.25rem;">
+                </div>
+                <label
+                    style="display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;color:var(--gray-600);cursor:pointer;">
+                    <input type="checkbox" id="r_terms"
+                        style="margin-top:.15rem;width:auto;accent-color:var(--brand-600);">
+                    I agree to the <a href="#" style="color:var(--brand-600);">Terms of Service</a> and <a href="#"
+                        style="color:var(--brand-600);">Privacy Policy</a>.
+                </label>
+                <div class="nav-btns">
+                    <button type="button" class="btn btn-ghost btn-block" id="step3Back">← Back</button>
+                    <button type="submit" class="btn btn-primary btn-block" id="tenantRegSubmit">Create Account</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="reg-footer">Already have an account? <a href="index.html">Sign In</a></div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        let currentStep = 1;
+
+        function goStep(n) {
+            document.querySelectorAll('.step-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
+            [1, 2, 3].forEach(i => {
+                const el = document.getElementById(`si-${i}`);
+                el.classList.toggle('active', i === n);
+                el.classList.toggle('done', i < n);
+            });
+            currentStep = n;
+            if (n === 3) buildReview();
+        }
+
+        function validateStep1() {
+            const company = document.getElementById('r_company').value.trim();
+            const address = document.getElementById('r_address').value.trim();
+            const phone = document.getElementById('r_phone').value.trim();
+            const emailV = document.getElementById('r_email').value.trim();
+            if (!company) { UI.notify.error('Company name is required.'); return false; }
+            if (!address) { UI.notify.error('Business address is required.'); return false; }
+            const pe = Auth.Validate.phone(phone);
+            if (pe) { UI.notify.error(pe); return false; }
+            const ee = Auth.Validate.email(emailV);
+            if (ee) { UI.notify.error(ee); return false; }
+            return true;
+        }
+
+        function validateStep2() {
+            const nm = document.getElementById('r_name').value.trim();
+            const un = document.getElementById('r_username').value.trim();
+            const pw = document.getElementById('r_password').value;
+            const cf = document.getElementById('r_confirm').value;
+            const re = Auth.Validate.required(nm, 'Full name'); if (re) { UI.notify.error(re); return false; }
+            const ue = Auth.Validate.username(un); if (ue) { UI.notify.error(ue); return false; }
+            const pe = Auth.Validate.password(pw); if (pe) { UI.notify.error(pe); return false; }
+            if (pw !== cf) { UI.notify.error('Passwords do not match.'); return false; }
+            return true;
+        }
+
+        function buildReview() {
+            const fields = [
+                ['Company', document.getElementById('r_company').value],
+                ['Business Type', document.getElementById('r_biztype').value],
+                ['Address', document.getElementById('r_address').value],
+                ['Phone', document.getElementById('r_phone').value],
+                ['Email', document.getElementById('r_email').value],
+                ['Admin Name', document.getElementById('r_name').value],
+                ['Username', document.getElementById('r_username').value],
+            ];
+            document.getElementById('reviewBox').innerHTML = fields.map(([k, v]) =>
+                `<div style="display:flex;justify-content:space-between;"><span style="color:var(--gray-500);">${k}</span><b>${v || '—'}</b></div>`
+            ).join('');
+        }
+
+        document.getElementById('step1Next').addEventListener('click', () => { if (validateStep1()) goStep(2); });
+        document.getElementById('step2Back').addEventListener('click', () => goStep(1));
+        document.getElementById('step2Next').addEventListener('click', () => { if (validateStep2()) goStep(3); });
+        document.getElementById('step3Back').addEventListener('click', () => goStep(2));
+
+        UI.bindPasswordToggle('r_password', 'toggleRPwd');
+        UI.bindPasswordToggle('r_confirm', 'toggleRConfirm');
+        UI.bindStrengthMeter('r_password', 'rStrengthFill', 'rStrengthLabel');
+
+        document.getElementById('tenantRegForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!document.getElementById('r_terms').checked) { UI.notify.error('Please agree to the Terms of Service.'); return; }
+            const btn = document.getElementById('tenantRegSubmit');
+            UI.setLoading(btn, true);
+            const res = await Auth.registerUser({
+                username: document.getElementById('r_username').value.trim(),
+                email: document.getElementById('r_email').value.trim(),
+                password: document.getElementById('r_password').value,
+                role: 'tenant', name: document.getElementById('r_name').value.trim(),
+                phone: document.getElementById('r_phone').value.trim(),
+                companyName: document.getElementById('r_company').value.trim(),
+                businessType: document.getElementById('r_biztype').value,
+                address: document.getElementById('r_address').value.trim(),
+            });
+            UI.setLoading(btn, false);
+            if (!res.ok) { UI.showErrors(res.errors); return; }
+            UI.notify.success('Account created! Redirecting to login…');
+            setTimeout(() => location.replace('index.html'), 2000);
+        });
+
+        (async () => { await Auth.seed(); })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Dashboard | MicroFinance</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--gray-50);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--gray-200);
+            padding: .875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: var(--brand-600);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .role-pill {
+            background: rgba(59, 130, 246, .1);
+            color: var(--brand-600);
+            border: 1px solid var(--brand-100);
+            border-radius: var(--radius-full);
+            padding: .25rem .75rem;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            margin-bottom: .375rem;
+        }
+
+        .section-sub {
+            color: var(--gray-500);
+            font-size: .875rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--trans);
+            text-decoration: none;
+            display: block;
+        }
+
+        .action-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            border-color: var(--brand-200);
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: .75rem;
+        }
+
+        .action-label {
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: .875rem;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-400), var(--accent-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: .875rem;
+        }
+
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform var(--trans);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .color-swatch.active {
+            border: 2px solid var(--gray-900);
+            box-shadow: 0 0 0 2px #fff inset;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-brand"><span>💸</span> MicroFinance <span class="role-pill">Tenant</span></div>
+        <div class="topbar-right">
+            <button class="btn btn-sm btn-outline" onclick="openCustomizer()">⚙️ Theme</button>
+            <span style="color:var(--gray-500);font-size:.85rem;" id="tenantName"></span>
+            <button class="btn btn-sm btn-ghost" id="logoutBtn">Log Out</button>
+            <div class="user-avatar" id="tenantAvatar">T</div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="section-title" id="welcomeTitle">Welcome back</div>
+        <p class="section-sub" id="welcomeSub"></p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">👤</div>
+                <div class="stat-value mt-3" id="sClients">—</div>
+                <div class="stat-label">Registered Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-value mt-3" id="sActive">—</div>
+                <div class="stat-label">Active Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">💰</div>
+                <div class="stat-value mt-3">₱0</div>
+                <div class="stat-label">Loans Outstanding</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📊</div>
+                <div class="stat-value mt-3">—</div>
+                <div class="stat-label">Collection Rate</div>
+            </div>
+        </div>
+
+        <div class="section-title" style="font-size:1.1rem;margin-bottom:1rem;">Quick Actions</div>
+        <div class="quick-actions">
+            <a href="client-register.html" class="action-card">
+                <div class="action-icon">➕</div>
+                <div class="action-label">Add Client</div>
+            </a>
+            <div class="action-card" onclick="UI.notify.info('Coming soon!')">
+                <div class="action-icon">📋</div>
+                <div class="action-label">Loan Applications</div>
+            </div>
+            <div class="action-card" onclick="UI.notify.info('Coming soon!')">
+                <div class="action-icon">💳</div>
+                <div class="action-label">Payments</div>
+            </div>
+            <div class="action-card" onclick="UI.notify.info('Coming soon!')">
+                <div class="action-icon">📈</div>
+                <div class="action-label">Reports</div>
+            </div>
+        </div>
+
+        <div
+            style="background:#fff;border-radius:var(--radius-xl);border:1px solid var(--gray-200);overflow:hidden;box-shadow:var(--shadow-sm);">
+            <div
+                style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-100);font-family:var(--font-heading);font-size:1.05rem;color:var(--gray-800);">
+                Recent Clients</div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTable">
+                        <tr>
+                            <td colspan="5" style="text-align:center;color:var(--gray-400);padding:2rem;">No clients
+                                yet. <a href="client-register.html" style="color:var(--brand-600);">Add one →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" id="customizeModal">
+        <div class="modal-box" style="width: min(640px, calc(100vw - 2rem));">
+            <div class="modal-header">
+                <h3 style="font-family:var(--font-heading);font-size:1.25rem;">Settings & Customization</h3>
+                <button class="modal-close" id="customCloseBtn" onclick="UI.closeModal('customizeModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--gray-500);font-size:.875rem;margin-bottom:1.5rem;" id="customModalDesc">
+                    Personalize your dashboard's brand colors, fonts, background, and profile.
+                </p>
+
+                <h4
+                    style="font-size:.8rem;text-transform:uppercase;color:var(--gray-400);margin-bottom:1rem;letter-spacing:1px;border-bottom:1px solid var(--gray-100);padding-bottom:.5rem;">
+                    Brand Settings</h4>
+
+                <div class="form-row" style="margin-bottom:1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="c_company">Brand Name</label>
+                        <input class="form-control" id="c_company" type="text" placeholder="Your Company Name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="c_font">Font Family</label>
+                        <select class="form-control" id="c_font">
+                            <option value="Inter">Inter</option>
+                            <option value="Outfit">Outfit</option>
+                            <option value="Roboto">Roboto</option>
+                            <option value="Arial">Arial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label class="form-label">Brand Color</label>
+                    <div style="display:flex;gap:.75rem;" id="colorPickerGroup">
+                        <div class="color-swatch active" style="background:#2563eb;" data-color="#2563eb"></div>
+                        <div class="color-swatch" style="background:#059669;" data-color="#059669"></div>
+                        <div class="color-swatch" style="background:#7c3aed;" data-color="#7c3aed"></div>
+                        <div class="color-swatch" style="background:#ea580c;" data-color="#ea580c"></div>
+                        <div class="color-swatch" style="background:#db2777;" data-color="#db2777"></div>
+                        <div class="color-swatch" style="background:#475569;" data-color="#475569"></div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-bottom:1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="c_logo">Brand Logo URL <span
+                                style="font-weight:400;color:var(--gray-400);">(Optional)</span></label>
+                        <input class="form-control" id="c_logo" type="url" placeholder="https://example.com/logo.png">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="c_bg">Background Image URL <span
+                                style="font-weight:400;color:var(--gray-400);">(Optional)</span></label>
+                        <input class="form-control" id="c_bg" type="url" placeholder="https://example.com/bg.jpg">
+                    </div>
+                </div>
+
+                <h4
+                    style="font-size:.8rem;text-transform:uppercase;color:var(--gray-400);margin-bottom:1rem;margin-top:2rem;letter-spacing:1px;border-bottom:1px solid var(--gray-100);padding-bottom:.5rem;">
+                    Your Profile</h4>
+
+                <div class="form-row" style="margin-bottom:2rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="c_name">Your Name</label>
+                        <input class="form-control" id="c_name" type="text" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="c_avatar">Profile Avatar URL <span
+                                style="font-weight:400;color:var(--gray-400);">(Optional)</span></label>
+                        <input class="form-control" id="c_avatar" type="url"
+                            placeholder="https://example.com/avatar.jpg">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block btn-lg" id="saveCustomBtn">Save All Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        (async () => { await Auth.seed(); })();
+        const auth = Auth.requireAuth(['tenant']);
+        if (!auth.ok) location.replace('index.html');
+        const s = auth.session;
+
+        const tenants = Auth.getTenants();
+        let myTenant = tenants.find(t => t.userId === s.userId) || {};
+
+        const users = Auth.getUsers();
+        let myUser = users.find(u => u.id === s.userId) || s;
+
+        // Apply ALL Themes dynamically
+        function applyThemes(themeConfig) {
+            if (themeConfig.themeColor) {
+                const color = themeConfig.themeColor;
+                document.documentElement.style.setProperty('--brand-600', color);
+                document.documentElement.style.setProperty('--brand-500', color);
+                document.documentElement.style.setProperty('--brand-700', color);
+                document.documentElement.style.setProperty('--accent-600', color);
+            }
+            if (themeConfig.fontFamily) {
+                document.body.style.fontFamily = `"${themeConfig.fontFamily}", var(--font-sans)`;
+                document.querySelectorAll('.font-heading, h1, h2, h3, h4, h5, h6, .topbar-brand, .action-label, .section-title').forEach(el => {
+                    el.style.fontFamily = `"${themeConfig.fontFamily}", var(--font-heading)`;
+                });
+            }
+            if (themeConfig.bgUrl) {
+                document.body.style.backgroundImage = `url('${themeConfig.bgUrl}')`;
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundAttachment = 'fixed';
+                document.querySelector('.content').style.background = 'rgba(255,255,255,0.85)';
+                document.querySelector('.content').style.backdropFilter = 'blur(10px)';
+                document.querySelector('.content').style.borderRadius = 'var(--radius-xl)';
+            } else {
+                document.body.style.backgroundImage = 'none';
+                document.querySelector('.content').style.background = 'transparent';
+                document.querySelector('.content').style.backdropFilter = 'none';
+            }
+        }
+        applyThemes(myTenant);
+
+        document.getElementById('tenantName').textContent = myUser.name;
+        if (myUser.avatarUrl) {
+            document.getElementById('tenantAvatar').innerHTML = `<img src="${myUser.avatarUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+            document.getElementById('tenantAvatar').textContent = myUser.name.slice(0, 2).toUpperCase();
+        }
+
+        function updateTitles() {
+            const cName = myTenant.companyName || myUser.name;
+            document.getElementById('welcomeTitle').textContent = `Welcome, ${myUser.name.split(' ')[0]}!`;
+            document.getElementById('welcomeSub').textContent = `Managing ${cName} — ${myTenant.businessType || 'Microfinance'}`;
+
+            if (myTenant.logoUrl) {
+                document.querySelector('.topbar-brand').innerHTML = `<img src="${myTenant.logoUrl}" style="height:28px;border-radius:4px;object-fit:contain;"> ${cName} <span class="role-pill">Tenant</span>`;
+            } else {
+                document.querySelector('.topbar-brand').innerHTML = `<span>💸</span> ${cName} <span class="role-pill">Tenant</span>`;
+            }
+        }
+        updateTitles();
+
+        // Customization Logic
+        let selectedColor = myTenant.themeColor || '#2563eb';
+
+        function openCustomizer() {
+            document.getElementById('c_company').value = myTenant.companyName || '';
+            document.getElementById('c_font').value = myTenant.fontFamily || 'Inter';
+            document.getElementById('c_logo').value = myTenant.logoUrl || '';
+            document.getElementById('c_bg').value = myTenant.bgUrl || '';
+
+            document.getElementById('c_name').value = myUser.name || '';
+            document.getElementById('c_avatar').value = myUser.avatarUrl || '';
+
+            document.querySelectorAll('.color-swatch').forEach(el => {
+                el.classList.toggle('active', el.dataset.color === selectedColor);
+            });
+            UI.openModal('customizeModal');
+        }
+
+        document.querySelectorAll('.color-swatch').forEach(sw => {
+            sw.addEventListener('click', (e) => {
+                document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+                e.target.classList.add('active');
+                selectedColor = e.target.dataset.color;
+                applyThemes({ ...myTenant, themeColor: selectedColor }); // preview
+            });
+        });
+
+        document.getElementById('customCloseBtn').addEventListener('click', () => {
+            // Revert preview if canceled
+            applyThemes(myTenant);
+        });
+
+        document.getElementById('saveCustomBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('saveCustomBtn');
+            UI.setLoading(btn, true);
+
+            // 1. Update Profile (User)
+            const uRes = await Auth.updateUser(myUser.id, {
+                name: document.getElementById('c_name').value.trim() || myUser.name,
+                avatarUrl: document.getElementById('c_avatar').value.trim() || null
+            });
+
+            // 2. Update Tenant Workspace
+            const tRes = await Auth.updateTenant(myTenant.id, {
+                companyName: document.getElementById('c_company').value.trim() || myTenant.companyName,
+                themeColor: selectedColor,
+                fontFamily: document.getElementById('c_font').value,
+                logoUrl: document.getElementById('c_logo').value.trim() || null,
+                bgUrl: document.getElementById('c_bg').value.trim() || null,
+                isConfigured: true
+            });
+
+            UI.setLoading(btn, false);
+            if (uRes.ok && tRes.ok) {
+                myUser = uRes.user;
+                myTenant = tRes.tenant;
+
+                document.getElementById('tenantName').textContent = myUser.name;
+                if (myUser.avatarUrl) {
+                    document.getElementById('tenantAvatar').innerHTML = `<img src="${myUser.avatarUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+                } else {
+                    document.getElementById('tenantAvatar').innerHTML = myUser.name.slice(0, 2).toUpperCase();
+                }
+
+                updateTitles();
+                applyThemes(myTenant);
+
+                UI.closeModal('customizeModal');
+                UI.notify.success('All settings applied successfully!');
+
+                if (document.getElementById('customCloseBtn').style.display === 'none') {
+                    document.getElementById('customCloseBtn').style.display = 'block';
+                }
+            } else {
+                UI.notify.error('Failed to update settings.');
+            }
+        });
+
+        if (myTenant.isConfigured === false) {
+            document.getElementById('customCloseBtn').style.display = 'none'; // force config setup
+            document.getElementById('customModalDesc').textContent = 'Welcome! Before we start, let\'s personalize your new workspace.';
+            openCustomizer();
+        }
+
+        const clients = Auth.getClients().filter(c => c.tenantId === myTenant.id);
+        document.getElementById('sClients').textContent = clients.length;
+        document.getElementById('sActive').textContent = clients.filter(c => c.status === 'active').length;
+
+        if (clients.length) {
+            document.getElementById('clientsTable').innerHTML = clients.slice(0, 10).map(c => `
+        <tr>
+          <td><b style="color:var(--gray-900)">${c.name}</b></td><td>${c.email}</td><td>${c.phone || '—'}</td>
+          <td><span class="badge ${c.status === 'active' ? 'badge-success' : 'badge-warning'}">${c.status}</span></td>
+          <td>${UI.formatDate(c.createdAt)}</td>
+        </tr>`).join('');
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => { Auth.clearSession(); location.replace('index.html'); });
+    </script>
+</body>
+
+</html>
